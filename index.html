@@ -76,7 +76,8 @@
 		}
 
 		/* ロゴのスタイル */
-		.logo {
+		.logo
+		{
 			font-weight: bold; /* 太字に設定 */
 			font-size: 1.2rem; /* フォントサイズを1.2remに設定 */
 			color: var(--text-main); /* ロゴの色をメインテキスト色に設定 */
@@ -91,7 +92,8 @@
 		}
 
 			/* ナビゲーションリンクのアンカータグのスタイル */
-			.nav-links a {
+			.nav-links a
+			{
 				color: var(--text-muted); /* リンクの色を補助テキスト色に設定 */
 				font-size: 0.95rem; /* フォントサイズを0.95remに設定 */
 				transition: color 0.2s; /* 色の変化にトランジションを追加 */
@@ -190,6 +192,7 @@
 			transition: opacity 0.2s; /* 不透明度の変化にトランジションを追加 */
 		}
 
+			/*ボタンのホバースタイル*/
 			.btn:hover
 			{
 				opacity: 0.85; /* ホバー時に不透明度を下げる */
@@ -216,53 +219,62 @@
 			flex-direction: column; /* フレックスボックスの方向 */
 		}
 
+			/* カードにカーソルがあっているとき（ホバー状態）の設定*/
 			.card:hover
 			{
-				transform: translateY(-4px);
-				border-color: var(--accent);
+				transform: translateY(-4px); /* 座標を上方向に4px動かす*/
+				border-color: var(--accent); /* 境界線の色の設定 */
 			}
 
-		.card-thumb
+		/* カード画像の設定 */
+		.card-thumbnail
 		{
-			width: 100%;
-			height: 180px;
-			background-color: #21262d;
-			display: flex;
-			align-items: center;
-			justify-content: center;
-			color: var(--text-muted);
-			font-size: 0.9rem;
-			object-fit: cover;
+			width: 100%; /* 幅 */
+			height: 180px; /* 高さ */
+			background-color: #21262d; /* 背景色の設定*/
+			display: flex; /* フレックスボックスを有効にする */
+			align-items: center; /* 中央寄せ(交差軸（主軸に対して垂直）に沿ってアイテム全体や余白を揃えるプロパティ) */
+			justify-content: center; /* 中央寄せ(主軸（要素が並ぶ向き）に沿ってアイテム全体や余白を揃えるプロパティ) */
+			color: var(--text-muted); /* テキストカラー */
+			font-size: 0.9rem; /* フォントサイズ */
+			object-fit: cover; /* トリミング設定 */
 		}
 
+		/* カードの画像の下の部分全体の設定 */
 		.card-body {
-			padding: 1.5rem;
-			flex-grow: 1;
-			display: flex;
-			flex-direction: column;
+			padding: 1.5rem; /* 内側の余白を上下左右に 1.5rem（約24px）確保し、文字が枠線にくっつかないようにする */
+			flex-grow: 1; /* 縦並びのカード内で、残りの縦幅いっぱいに伸びるようにする */
+			display: flex; /* 中身の要素（タイトル・説明・タグ・リンク）をFlexboxで制御できるようにする */
+			flex-direction: column; /* 中身を上から下へ縦に並べる */
 		}
 
+		/* カードのタイトルの設定 */
 		.card-title {
-			font-size: 1.2rem;
-			margin-bottom: 0.5rem;
-			color: var(--text-main);
+			font-size: 1.2rem; /* フォントサイズ */
+			margin-bottom: 0.5rem; /* 下に0.5remのマージンを追加　*/
+			color: var(--text-main); /* 色 */
 		}
 
+		/* 説明文の設定*/
 		.card-desc {
-			color: var(--text-muted);
-			font-size: 0.95rem;
-			margin-bottom: 1.2rem;
-			flex-grow: 1;
+			color: var(--text-muted); /* 色 */
+			font-size: 0.95rem; /* フォントサイズ */
+			margin-bottom: 1.2rem; /* 下に1.2remのマージンを追加　*/
+			flex-grow: 1; /* 縦並びのカード内で、残りの縦幅いっぱいに伸びるようにする */
 		}
 
-		.tags {
+		/* タグ（Unityやblenderなど使用したものを書く）の配列設定*/
+		.tags
+		{
 			display: flex;
 			flex-wrap: wrap;
 			gap: 0.5rem;
 			margin-bottom: 1rem;
 		}
 
-		.tag {
+		/* タグの設定 */
+		.tag
+		{
 			font-family: monospace;
 			font-size: 0.8rem;
 			padding: 0.2rem 0.6rem;
@@ -271,50 +283,58 @@
 			border-radius: 4px;
 		}
 
-		.card-links {
+		.card-links
+		{
 			display: flex;
 			gap: 1rem;
 			font-size: 0.9rem;
 		}
 
 		/* スキル (Skills) */
-		.skills-grid {
+		.skills-grid
+		{
 			display: grid;
 			grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
 			gap: 1.5rem;
 		}
 
-		.skill-box {
+		.skill-box
+		{
 			background-color: var(--bg-card);
 			border: 1px solid var(--border);
 			border-radius: 8px;
 			padding: 1.5rem;
 		}
 
-			.skill-box h3 {
+			.skill-box h3
+			{
 				font-size: 1.1rem;
 				margin-bottom: 0.8rem;
 				color: var(--accent);
 			}
 
-			.skill-box ul {
+			.skill-box ul
+			{
 				list-style: none;
 				color: var(--text-muted);
 				font-size: 0.95rem;
 			}
 
-			.skill-box li {
+			.skill-box li
+			{
 				margin-bottom: 0.4rem;
 			}
 
 		/* コンタクト・フッター */
-		.contact-links {
+		.contact-links
+		{
 			display: flex;
 			gap: 1.5rem;
 			flex-wrap: wrap;
 		}
 
-		footer {
+		footer
+		{
 			text-align: center;
 			padding: 2rem;
 			color: var(--text-muted);
@@ -358,8 +378,8 @@
 
 				<!-- 作品カード 1 -->
 				<article class="card">
-					<!-- 画像を使う場合は下のdivを <img src="image1.png" alt="作品1" class="card-thumb"> に差し替え -->
-					<div class="card-thumb">Thumbnail Image (16:9)</div>
+					<!-- 画像を使う場合は下のdivを <img src="image1.png" alt="作品1" class="card-thumbnail"> に差し替え -->
+					<div class="card-thumbnail">Thumbnail Image (16:9)</div>
 					<div class="card-body">
 						<h3 class="card-title">Custom NPR & PBR Shader</h3>
 						<p class="card-desc">
@@ -379,7 +399,7 @@
 
 				<!-- 作品カード 2 -->
 				<article class="card">
-					<div class="card-thumb">Thumbnail Image (16:9)</div>
+					<div class="card-thumbnail">Thumbnail Image (16:9)</div>
 					<div class="card-body">
 						<h3 class="card-title">First-Person Sensory Horror</h3>
 						<p class="card-desc">
@@ -399,7 +419,7 @@
 
 				<!-- 作品カード 3 -->
 				<article class="card">
-					<div class="card-thumb">Thumbnail Image (16:9)</div>
+					<div class="card-thumbnail">Thumbnail Image (16:9)</div>
 					<div class="card-body">
 						<h3 class="card-title">3D Character & Pipeline Tools</h3>
 						<p class="card-desc">
@@ -452,18 +472,10 @@
 				</div>
 			</div>
 		</section>
-
-		<!-- 自己紹介 (About) -->
-		<section id="about">
-			<h2>About</h2>
-			<p style="color: var(--text-muted); max-width: 750px;">
-				グラフィックスプログラミングとゲーム開発を中心に、シェーダーの数学的アルゴリズムの実装から3Dアセットの最適化まで幅広く取り組んでいます。既製のツールに頼るだけでなく、レンダリングパイプラインの仕組みや線形代数の基礎から理解し、独自のビジュアル表現を追求しています。
-			</p>
-		</section>
 	</main>
 
 	<footer>
-		<p>&copy; 2026 Your Name. All Rights Reserved.</p>
+		<p>&copy; 2026 Tanaka Shuya. All Rights Reserved.</p>
 	</footer>
 
 </body>
