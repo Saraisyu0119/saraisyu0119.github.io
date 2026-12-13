@@ -4,380 +4,11 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>Portfolio | Graphics & Game Engineer</title>
-	<style>
-
-		/* カラー変数の定義 */
-		:root {
-			--Main-BackGround-Color: #0d1117; /* ページ全体の背景色 */
-			--Main-Text-Color: #e6edf3; /* メインテキストの色 */
-			--Card-BackGround-Color: #161b22; /* カードの背景色 */
-			--Explanation-Text-Color: #8b949e; /* 解説テキストの色 */
-			--Accent-Text-Color: #58a6ff; /* テキストのアクセントカラー */
-			--BorderLine-Color: #30363d; /* 境界線の色 */
-		}
-
-		/* ================== */
-		/* ===== 基本の設定 ===== */
-		/* ================== */
-		/* #region */
-		/* ユニバーサルセレクタ(すべての要素に適用) */
-		*
-		{
-			box-sizing: border-box; /* パディングとボーダーを含めたサイズ計算 */
-			margin: 0; /* 余白をリセット */
-			padding: 0; /* パディングをリセット */
-		}
-
-		/* スムーズスクロールの設定 */
-		html
-		{
-			scroll-behavior: smooth; /* スクロールを滑らかにする */
-		}
-		/* #endregion */
-
-		/* ======================= */
-		/* ===== 各要素の基本設定  ===== */
-		/* ======================= */
-		/* #region */
-		/* 基本的なボディスタイル */
-		body
-		{
-			font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", sans-serif; /* フォントの種類の設定 */
-			background-color: var(--Main-BackGround-Color); /* 背景色の設定 */
-			color: var(--Main-Text-Color); /* テキストの色の設定 */
-			line-height: 1.6; /* 行間の設定 */
-		}
-
-		/* リンクのスタイル */
-		a
-		{
-			color: var(--Accent-Text-Color); /* リンクの色の設定 */
-			text-decoration: none; /* リンクの下線を消す */
-		}
-
-			/* リンクのホバースタイル */
-			a:hover
-			{
-				text-decoration: underline; /* ホバー時に下線を表示 */
-			}
-
-		/* ヘッダー */
-		header
-		{
-			position: fixed; /* ヘッダーを固定表示 */
-			top: 0; /* 上部に配置 */
-			width: 100%; /* 横幅を100%に設定 */
-			background: rgba(13, 17, 23, 0.85); /* 半透明の背景色 */
-			backdrop-filter: blur(8px); /* 背景をぼかす */
-			border-bottom: 1px solid var(--BorderLine-Color); /* 下部に境界線を追加 */
-			z-index: 100; /* ヘッダーを最前面に表示 */
-		}
-
-		/* ナビゲーションコンテナ */
-		.nav-container
-		{
-			max-width: 1000px; /* 最大幅を1000pxに設定 */
-			margin: 0 auto; /* 中央寄せ */
-			padding: 1rem 2rem; /* 上下1rem、左右2remのパディング */
-			display: flex; /* フレックスボックスを使用 */
-			justify-content: space-between; /* 左右に要素を配置 */
-			align-items: center; /* 垂直方向に中央寄せ */
-		}
-
-		/* ロゴのスタイル */
-		.logo
-		{
-			font-weight: bold; /* 太字に設定 */
-			font-size: 1.2rem; /* フォントサイズを1.2remに設定 */
-			color: var(--Main-Text-Color); /* ロゴの色をメインテキスト色に設定 */
-		}
-
-		/* ナビゲーションリンクのスタイル */
-		.nav-links
-		{
-			display: flex; /* フレックスボックスを使用 */
-			gap: 1.5rem; /* リンク間の間隔を1.5remに設定 */
-			list-style: none; /* リストのデフォルトスタイルを消す */
-		}
-
-			/* ナビゲーションリンクのアンカータグのスタイル */
-			.nav-links a
-			{
-				color: var(--Explanation-Text-Color); /* リンクの色を補助テキスト色に設定 */
-				font-size: 0.95rem; /* フォントサイズを0.95remに設定 */
-				transition: color 0.2s; /* 色の変化にトランジションを追加 */
-			}
-
-				/* ナビゲーションリンクのホバースタイル */
-				.nav-links a:hover
-				{
-					color: var(--Main-Text-Color); /* ホバー時にメインテキスト色に変更 */
-					text-decoration: none; /* ホバー時に下線を消す */
-				}
-		/* #endregion */
-
-		/* ============================================== */
-		/* ===== メインコンテナ （ページ全体が入るコンテナ）の設定 ===== */
-		/* ============================================== */
-		/* #region */
-		/* メインコンテナ */
-		main
-		{
-			max-width: 1000px; /* 最大幅を1000pxに設定 */
-			margin: 0 auto; /* 中央寄せ */
-			padding: 0 2rem; /* 左右に2remのパディング */
-		}
-		/* #endregion */
-
-		/* セクションのスタイル */
-		section
-		{
-			padding: 5rem 0; /* 上下に5remのパディング */
-			border-bottom: 1px solid var(--BorderLine-Color); /* 下部に境界線を追加 */
-		}
-
-			/* 最後のセクションの設定 */
-			section:last-of-type
-			{
-				border-bottom: none; /* 最後のセクションの下部境界線を消す */
-			}
-
-		/* セクションタイトルのスタイル */
-		h2
-		{
-			font-size: 1.8rem; /* フォントサイズを1.8remに設定 */
-			margin-bottom: 2rem; /* 下に2remの余白を追加 */
-			display: flex; /* フレックスボックスを使用 */
-			align-items: center; /* 垂直方向に中央寄せ */
-			gap: 0.5rem; /* タイトルと前置き文字の間隔を0.5remに設定 */
-		}
-
-			/* セクションタイトルの前置き文字のスタイル */
-			h2::before
-			{
-				content: "#"; /* タイトルの前に#を表示 */
-				color: var(--Accent-Text-Color); /* 前置き文字の色をアクセントカラーに設定 */
-			}
-
-
-		/* ヒーローセクション（トップ） */
-		.hero
-		{
-			min-height: 80vh; /* ビューポートの高さの80%を最低高さに設定 */
-			display: flex; /* フレックスボックスを使用 */
-			flex-direction: column; /* 縦方向に要素を配置 */
-			justify-content: center; /* 垂直方向に中央寄せ */
-			padding-top: 6rem; /* ヘッダーの高さ分のパディングを追加 */
-		}
-
-		/* ヒーローサブタイトルのスタイル */
-		.hero-subtitle
-		{
-			color: var(--Accent-Text-Color); /* サブタイトルの色をアクセントカラーに設定 */
-			font-family: monospace; /* 等幅フォントを使用 */
-			font-size: 1rem; /* フォントサイズを1remに設定 */
-			margin-bottom: 0.5rem; /* 下に0.5remの余白を追加 */
-		}
-
-		/* ヒーロータイトルのスタイル */
-		.hero h1
-		{
-			font-size: clamp(2.2rem, 5vw, 3.5rem); /* フォントサイズをレスポンシブに設定 */
-			line-height: 1.2; /* 行間を1.2に設定 */
-			margin-bottom: 1rem; /* 下に1remの余白を追加 */
-		}
-
-		/* ヒーロー段落のスタイル */
-		.hero p
-		{
-			color: var(--Explanation-Text-Color); /* 段落の色を補助テキスト色に設定 */
-			max-width: 600px; /* 段落の最大幅を600pxに設定 */
-			font-size: 1.1rem; /* フォントサイズを1.1remに設定 */
-			margin-bottom: 2rem; /* 下に2remの余白を追加 */
-		}
-
-		/* ボタンのスタイル */
-		.btn
-		{
-			display: inline-block; /* インラインブロック要素として表示 */
-			padding: 0.75rem 1.5rem; /* 上下0.75rem、左右1.5remのパディングを設定 */
-			background-color: var(--Accent-Text-Color); /* ボタンの背景色をアクセントカラーに設定 */
-			color: #0d1117; /* ボタンのテキスト色を背景色に設定 */
-			font-weight: bold; /* ボタンのテキストを太字に設定 */
-			border-radius: 6px; /* ボタンの角を丸くする */
-			transition: opacity 0.2s; /* 不透明度の変化にトランジションを追加 */
-		}
-
-			/*ボタンのホバースタイル*/
-			.btn:hover
-			{
-				opacity: 0.85; /* ホバー時に不透明度を下げる */
-				text-decoration: none; /* ホバー時に下線を消す */
-			}
-
-		/* 作品グリッド (Works) */
-		.works-grid
-		{
-			display: grid; /* グリッドレイアウトを使用 */
-			grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* カードの最小幅を280pxに設定し、余白があれば自動で列を増やす */
-			gap: 1.5rem; /* カード間の間隔を1.5remに設定 */
-		}
-
-		/* ============================= */
-		/* ===== 作品カード  (Card)欄の設定 ===== */
-		/* ============================= */
-		/* 作品カード (Card) */
-		/* #region  */
-		.card
-		{
-			background-color: var(--Card-BackGround-Color); /* カードの背景色を設定 */
-			border: 1px solid var(--BorderLine-Color); /* カードの境界線を設定 */
-			border-radius: 8px; /* カードの角を丸くする */
-			overflow: hidden; /* カードの内容がはみ出さないようにする */
-			transition: transform 0.2s, border-color 0.2s; /* 変形と境界線の色の変化にトランジションを追加 */
-			display: flex; /* フレックスボックスを有効にする(フレックボックスとは親要素（フレックスコンテナ）の直下にある子要素（フレックスアイテム）を1次元（横方向または縦方向）で柔軟に並べて整列させる設定) */
-			flex-direction: column; /* フレックスボックスの方向 */
-		}
-
-			/* カードにカーソルがあっているとき（ホバー状態）の設定 */
-			.card:hover
-			{
-				transform: translateY(-4px); /* 座標を上方向に4px動かす */
-				border-color: var(--Accent-Text-Color); /* 境界線の色の設定 */
-			}
-
-		/* カード画像の設定 */
-		.card-thumbnail
-		{
-			width: 100%; /* 幅 */
-			height: 180px; /* 高さ */
-			background-color: #21262d; /* 背景色の設定 */
-			display: flex; /* フレックスボックスを有効にする */
-			align-items: center; /* 中央寄せ(交差軸（主軸に対して垂直）に沿ってアイテム全体や余白を揃えるプロパティ) */
-			justify-content: center; /* 中央寄せ(主軸（要素が並ぶ向き）に沿ってアイテム全体や余白を揃えるプロパティ) */
-			color: var(--Explanation-Text-Color); /* テキストカラー */
-			font-size: 0.9rem; /* フォントサイズ */
-			object-fit: cover; /* トリミング設定 */
-		}
-
-		/* カードの画像の下の部分全体の設定 */
-		.card-body
-		{
-			padding: 1.5rem; /* 内側の余白を上下左右に 1.5rem（約24px）確保し、文字が枠線にくっつかないようにする */
-			flex-grow: 1; /* 縦並びのカード内で、残りの縦幅いっぱいに伸びるようにする */
-			display: flex; /* 中身の要素（タイトル・説明・タグ・リンク）をFlexboxで制御できるようにする */
-			flex-direction: column; /* 中身を上から下へ縦に並べる */
-		}
-
-		/* カードのタイトルの設定 */
-		.card-title
-		{
-			font-size: 1.2rem; /* フォントサイズ */
-			margin-bottom: 0.5rem; /* 下に余白を追加 */
-			color: var(--Main-Text-Color); /* 色 */
-		}
-
-		/* 説明文の設定*/
-		.card-desc
-		{
-			color: var(--Explanation-Text-Color); /* 色 */
-			font-size: 0.95rem; /* フォントサイズ */
-			margin-bottom: 1.2rem; /* 下に余白を追加 */
-			flex-grow: 1; /* 縦並びのカード内で、残りの縦幅いっぱいに伸びるようにする */
-		}
-
-		/* タグ（Unityやblenderなど使用したものを書く）の配列設定 */
-		.tags
-		{
-			display: flex; /* 中身の要素（タグ）をFlexboxで制御できるようにする */
-			flex-wrap: wrap; /* フレックスコンテナー内のアイテムを1行（または1列）に収めるか、はみ出したときに複数行（複数列）へ折り返すかを指定するプロパティ。
-											nowrap（初期値）：折り返さず1行に並べます。幅が足りないとアイテムが縮んだり、コンテナーからはみ出したりします。
-											wrap：入りきらないアイテムを次の行（通常は上から下）へ折り返します。
-											wrap-reverse： wrap とは逆方向（通常は下から上）へ折り返して行を積み重ねます。*/
-			gap: 0.5rem; /* カード間の間隔を設定 */
-			margin-bottom: 1rem; /* 下に余白を追加 */
-		}
-
-		/* タグの設定 */
-		.tag
-		{
-			font-family: monospace; /* 等幅フォントを使用 */
-			font-size: 0.8rem; /* フォントサイズ */
-			padding: 0.2rem 0.6rem; /* 内側の余白を上下に0.2rem、左右に0.6rem確保し、文字が枠線にくっつかないようにする */
-			background-color: rgba(88, 166, 255, 0.1); /* 背景色 */
-			color: var(--Accent-Text-Color); /* フォントの色 */
-			border-radius: 4px; /* カードの角を丸くする */
-		}
-
-		/* リンクの設定 */
-		.card-links {
-			display: flex; /* 中身の要素（リンク）をFlexboxで制御できるようにする */
-			gap: 1rem; /* カード間の間隔を設定 */
-			font-size: 0.9rem; /* フォントサイズ */
-		}
-		/* #endregion  */
-
-		/* ========================== */
-		/* ===== スキル (Skills)欄の設定 ===== */
-		/* ========================== */
-		/* #region  */
-		
-		.skills-grid
-		{
-			display: grid; /* グリッドレイアウトを使用 */
-			grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); /* カードの最小幅を220pxに設定し、余白があれば自動で列を増やす */
-			gap: 1.5rem; /* カード間の間隔を設定 */
-		}
-
-		.skill-box
-		{
-			background-color: var(--Card-BackGround-Color);
-			border: 1px solid var(--BorderLine-Color);
-			border-radius: 8px;
-			padding: 1.5rem;
-		}
-
-			.skill-box h3
-			{
-				font-size: 1.1rem;
-				margin-bottom: 0.8rem;
-				color: var(--Accent-Text-Color);
-			}
-
-			.skill-box ul
-			{
-				list-style: none;
-				color: var(--Explanation-Text-Color);
-				font-size: 0.95rem;
-			}
-
-			.skill-box li
-			{
-				margin-bottom: 0.4rem;
-			}
-		/* #endregion */
-
-		/* コンタクト・フッター */
-		.contact-links
-		{
-			display: flex;
-			gap: 1.5rem;
-			flex-wrap: wrap;
-		}
-
-		footer
-		{
-			text-align: center;
-			padding: 2rem;
-			color: var(--Explanation-Text-Color);
-			font-size: 0.85rem;
-			border-top: 1px solid var(--BorderLine-Color);
-		}
-	</style>
+	<link rel = "stylesheet" href = "index.css">
 </head>
 <body>
 
-	<!-- ヘッダー -->
+	<!-- #region ヘッダー -->
 	<header>
 		<div class="nav-container">
 			<a href="#" class="logo">MyPortfolio</a>
@@ -389,9 +20,10 @@
 			</ul>
 		</div>
 	</header>
+	<!-- #endregion -->
 
 	<main>
-		<!-- ヒーローセクション -->
+		<!-- #region ヒーローセクション -->
 		<section class="hero">
 			<p class="hero-subtitle">Graphics Programming & Technical Art</p>
 			<h1>田中 柊也</h1>
@@ -402,16 +34,16 @@
 				<a href="#works" class="btn">制作物を見る</a>
 			</div>
 		</section>
-
-		<!-- 制作実績 (Works) -->
+		<!-- #endregion ヒーローセクション -->
+		<!-- #region 制作実績 (Works) -->
 		<section id="works">
 			<h2>Works</h2>
 			<div class="works-grid">
 
-				<!-- 作品カード 1 -->
+				<!-- #region 作品カード 1 -->
 				<article class="card">
 					<!-- 画像を使う場合は下のdivを <img src="image1.png" alt="作品1" class="card-thumbnail"> に差し替え -->
-					<div class="card-thumbnail">Thumbnail Image (16:9)</div>
+					<div class="card-thumbnail">画像 (16:9)</div>
 					<div class="card-body">
 						<h3 class="card-title">Custom NPR & PBR Shader</h3>
 						<p class="card-desc">
@@ -428,10 +60,10 @@
 						</div>
 					</div>
 				</article>
-
-				<!-- 作品カード 2 -->
+				<!-- #endregion 作品カード 1 -->
+				<!-- #region 作品カード 2 -->
 				<article class="card">
-					<div class="card-thumbnail">Thumbnail Image (16:9)</div>
+					<div class="card-thumbnail">画像 (16:9)</div>
 					<div class="card-body">
 						<h3 class="card-title">First-Person Sensory Horror</h3>
 						<p class="card-desc">
@@ -448,10 +80,10 @@
 						</div>
 					</div>
 				</article>
-
-				<!-- 作品カード 3 -->
+				<!-- #endregion 作品カード 2 -->
+				<!-- #region 作品カード 3 -->
 				<article class="card">
-					<div class="card-thumbnail">Thumbnail Image (16:9)</div>
+					<div class="card-thumbnail">画像 (16:9)</div>
 					<div class="card-body">
 						<h3 class="card-title">3D Character & Pipeline Tools</h3>
 						<p class="card-desc">
@@ -468,11 +100,13 @@
 						</div>
 					</div>
 				</article>
+				<!-- #endregion 作品カード 3 -->
 
 			</div>
 		</section>
+		<!-- #endregion 制作実績 (Works) -->
 
-		<!-- スキルセット (Skills) -->
+		<!-- #region スキルセット (Skills) -->
 		<section id="skills">
 			<h2>Skills</h2>
 			<div class="skills-grid">
@@ -504,6 +138,7 @@
 				</div>
 			</div>
 		</section>
+		<!-- #endregion スキルセット (Skills) -->
 	</main>
 
 	<footer>
