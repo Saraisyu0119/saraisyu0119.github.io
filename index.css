@@ -1,3 +1,5 @@
+/* CSSファイルは、HTMLで配置した要素の具体的な見た目を決めるもの。 */
+
 /* #region 変数の定義 */
 :root {
 	--Main-BackGround-Color: #0d1117; /* ページ全体の背景色 */
