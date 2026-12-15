@@ -9,7 +9,14 @@
 4. <details><summary>作品集</summary>
 
     - 画像
-    - 作品名
+    - <details><summary>作品名</summary>
+
+        ごかんかくし
+        VoxSeraph
+        悪夢の箱庭（ユメノハコニワ）
+        DominationChess
+        終末に咲く花よ
+        </details>
     - ジャンル
     - 説明文
     - 工夫したところ、大変だったところ

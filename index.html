@@ -1,7 +1,9 @@
 <!-- HTMLはCSSで作ったデザインを入れる額縁を定義するイメージ。 -->
 
+<!-- タグのリファレンス https://www.tagindex.com/html_tag/elements/ -->
+
 <!-- #region HTMLファイルの設定 -->
-<!DOCTYPE html>
+<!DOCTYPE html> <!-- 文書型宣言-->>
 <html lang="ja">
 <head>
 	<meta charset="UTF-8">
@@ -17,7 +19,7 @@
 		<div class="nav-container">
 			<a href="#" class="logo">MyPortfolio</a>
 			<ul class="nav-links">
-				<li><a href="#works">Works</a></li>
+				<li><a href="#works">制作実績</a></li>
 				<li><a href="#skills">Skills</a></li>
 				<li><a href="#about">About</a></li>
 				<li><a href="#contact">Contact</a></li>
@@ -29,10 +31,11 @@
 	<main>
 		<!-- #region ヒーローセクション -->
 		<section class="hero">
-			<p class="hero-subtitle">Graphics Programming & Technical Art</p>
+			<p class="hero-subtitle">Unity (C# / HLSL) & Blender</p>
 			<h1>田中 柊也</h1>
 			<p>
-				リアルタイムレンダリング、カスタムシェーダー開発、3Dアセット制作を中心に活動しています。数学的アプローチとアート表現の融合をテーマに制作を行っています。
+				Unity(C#、HLSL)とBlenderを使用してゲーム開発をしています。
+				モデル作成からシェーダー表現、システム構築まで行います。
 			</p>
 			<div>
 				<a href="#works" class="btn">制作物を見る</a>
@@ -41,75 +44,9 @@
 		<!-- #endregion ヒーローセクション -->
 
 		<!-- #region 制作実績 (Works) -->
-		<section id="works">
-			<h2>Works</h2>
-			<div class="works-grid">
-
-				<!-- #region 作品カード 1 -->
-				<article class="card">
-					<!-- 画像を使う場合は下のdivを <img src="image1.png" alt="作品1" class="card-thumbnail"> に差し替え -->
-					<div class="card-thumbnail">画像 (16:9)</div>
-					<div class="card-body">
-						<h3 class="card-title">Custom NPR & PBR Shader</h3>
-						<p class="card-desc">
-							Unity URP環境向けにHLSLでフルスクラッチ実装したハイブリッドシェーダー。屈折率やメタリック感の制御と水彩調の陰影表現を両立。
-						</p>
-						<div class="tags">
-							<span class="tag">Unity 6</span>
-							<span class="tag">URP</span>
-							<span class="tag">HLSL</span>
-						</div>
-						<div class="card-links">
-							<a href="#" target="-blank" rel="noopener">GitHub</a>
-							<a href="#" target="-blank" rel="noopener">Demo Video</a>
-						</div>
-					</div>
-				</article>
-				<!-- #endregion 作品カード 1 -->
-
-				<!-- #region 作品カード 2 -->
-				<article class="card">
-					<div class="card-thumbnail">画像 (16:9)</div>
-					<div class="card-body">
-						<h3 class="card-title">First-Person Sensory Horror</h3>
-						<p class="card-desc">
-							視覚・聴覚・触覚の制限をテーマにした一人称視点の脱出ホラーゲーム。独自の状態管理システムと空間演出を設計・実装。
-						</p>
-						<div class="tags">
-							<span class="tag">Unity</span>
-							<span class="tag">C#</span>
-							<span class="tag">Game Design</span>
-						</div>
-						<div class="card-links">
-							<a href="#" target="-blank" rel="noopener">Play / Download</a>
-							<a href="#" target="-blank" rel="noopener">Details</a>
-						</div>
-					</div>
-				</article>
-				<!-- #endregion 作品カード 2 -->
-
-				<!-- #region 作品カード 3 -->
-				<article class="card">
-					<div class="card-thumbnail">画像 (16:9)</div>
-					<div class="card-body">
-						<h3 class="card-title">3D Character & Pipeline Tools</h3>
-						<p class="card-desc">
-							Blenderでのキャラクターモデリング・リギングから、エンジンへのインポート自動化スクリプトまで一貫したワークフローを構築。
-						</p>
-						<div class="tags">
-							<span class="tag">Blender</span>
-							<span class="tag">Python</span>
-							<span class="tag">3D Modeling</span>
-						</div>
-						<div class="card-links">
-							<a href="#" target="-blank" rel="noopener">GitHub</a>
-							<a href="#" target="-blank" rel="noopener">Article</a>
-						</div>
-					</div>
-				</article>
-				<!-- #endregion 作品カード 3 -->
-
-			</div>
+		<section id="works"> <!-- 見出しでWorksをクリックしたらここに飛べるようにセクションにidを設定しておく。 -->
+			<h2> 制作実績 </h2>
+			<div id = "workData" div class="works-grid"></div>
 		</section>
 		<!-- #endregion 制作実績 (Works) -->
 
@@ -117,30 +54,31 @@
 		<section id="skills">
 			<h2>Skills</h2>
 			<div class="skills-grid">
-				<div class="skill-box">
-					<h3>Graphics / Shaders</h3>
-					<ul>
-						<li>HLSL / GLSL</li>
-						<li>Unity URP Custom Render Pass</li>
-						<li>NPR / PBR Rendering</li>
-						<li>Screen-Space Effects</li>
-					</ul>
-				</div>
+				<!-- Game Engine & Code -->
 				<div class="skill-box">
 					<h3>Game Engine & Code</h3>
 					<ul>
 						<li>Unity 6 (C#)</li>
-						<li>Editor Scripting / Automation</li>
-						<li>HTML / CSS / JavaScript</li>
-						<li>Git / GitHub</li>
 					</ul>
 				</div>
+
+				<!-- Graphics / Shaders -->
+				<div class="skill-box">
+					<h3>Graphics / Shaders</h3>
+					<ul>
+						<li>HLSL</li>
+						<li>Unity URP Custom Render Pass</li>
+						<li>NPR / PBR Rendering</li>
+						<li>Post Effects</li>
+					</ul>
+				</div>
+
+				<!-- 3D -->
 				<div class="skill-box">
 					<h3>3D / DCC Tools</h3>
 					<ul>
-						<li>Blender (Modeling, Rigging)</li>
-						<li>UV Mapping & Texture Baking</li>
-						<li>Python (Blender Scripting)</li>
+						<li>Blender (Modeling、Rigging、Animation)</li>
+						<li>Substance 3D Painter</li>
 					</ul>
 				</div>
 			</div>
@@ -153,5 +91,7 @@
 		<p>&copy; 2026 Tanaka Shuya. All Rights Reserved.</p>
 	</footer>
 	<!-- #endregion クレジット -->
+
+	<script src = "WorkDataList.js"></script>
 </body>
 </html>
